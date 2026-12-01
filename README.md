@@ -4,7 +4,7 @@ Open-source API for bringing [STEPS](https://steps.stanford.edu/) (Science Tutor
 
 The STEPS-Tutor API supports:
 - running STEPS tutoring sessions from your own tools,
-- creating, adapting and managing problems,
+- creating and adapting problems,
 - self-hosting with your own OpenAI API key.
 
 Built with Node.js and TypeScript. You run it on your own machine or server, either directly or with Docker.
@@ -45,20 +45,20 @@ Learn more about the STEPS project at **https://steps.stanford.edu/**.
 
 ## Core Features
 
+- **Problem co-writing**
+  - Send a title, description, discipline, and problem statement. The API returns the components an instructor uses to set up that problem: essential concepts, how those concepts connect, assumptions, common mistakes, extra information, and a step-by-step instructor plan.
+  - Nothing is stored. Your application keeps the result and sends those fields back on later planning requests.
+  - Endpoint: `POST /ai/cowrite-problem`
+
 - **Planning tutor**
   - Send a problem, the student's latest message, and the conversation so far. The API returns the next tutor turn: a short question that helps the student build their own plan, without solving the problem for them.
   - The response also reports whether the plan is complete and the current planning phase.
   - Endpoint: `POST /ai/planning-response`
 
 - **Conversation evaluation**
-  - Send the problem (`discipline`, `title`, `description`, `statement`) and the full student-tutor conversation. The API scores the student's messages against its own rubric. The request does not include a rubric.
-  - The response has one result per criterion, in rubric order: `level_achieved` (level order 1–4, where 1 is the lowest), `reasoning`, `evidence`, `criteria_title`, and `criteria_number`.
+  - Send the problem (`discipline`, `title`, `description`, `statement`) and the full student-tutor conversation. The API scores the student's messages against the API rubric. The request does not include a rubric.
+  - The response has one result per criterion, in rubric order: `level_achieved` (1–4, where 1 is the lowest), `reasoning`, `evidence`, `criteria_title`, and `criteria_number`.
   - Endpoint: `POST /ai/evaluate-conversation`
-
-- **Problem co-writing**
-  - Send a title, description, discipline, and problem statement. The API returns the components an instructor uses to set up that problem: essential concepts, how those concepts connect, assumptions, common mistakes, extra information, and a step-by-step instructor plan.
-  - Nothing is stored. Your application keeps the result and sends those fields back on later planning requests.
-  - Endpoint: `POST /ai/cowrite-problem`
 
 - **Bring your own OpenAI key**
   - The API uses your OpenAI key to process requests, so you control your own usage and costs.
@@ -417,10 +417,6 @@ You're also free to fork the project and adapt it for your own use under the ter
 ## Security
 
 **Do not report security vulnerabilities in public issues.** Use the repository's **Security** tab and click **Report a vulnerability**. See [SECURITY.md](SECURITY.md) for details.
-
-## Roadmap
-
-- **Assessments** (coming later)
 
 ## License
 
