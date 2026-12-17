@@ -77,6 +77,7 @@ export class AIController {
       data: null,
       status: 500,
       success: false,
+      details: 'Optional nested cause message when present',
     },
   })
   async cowriteProblem(
@@ -210,6 +211,7 @@ export class AIController {
       data: null,
       status: 500,
       success: false,
+      details: 'Optional nested cause message when present',
     },
   })
   async planningChatbotResponse(
@@ -294,6 +296,7 @@ export class AIController {
       data: null,
       status: 500,
       success: false,
+      details: 'Optional nested cause message when present',
     },
   })
   async evaluateConversation(

@@ -14,12 +14,9 @@ export class AllExceptionsFilter extends BaseExceptionFilter {
 
   catch(exception: unknown, host: ArgumentsHost): void {
     if (host.getType() !== 'http') {
-      const message =
-        exception instanceof Error
-          ? exception.message
-          : JSON.stringify(exception);
-
-      this.logger.error(`Unhandled non-HTTP exception: ${message}`);
+      this.logger.error(
+        `Unhandled non-HTTP exception: ${this.getMessage(exception)}`,
+      );
       return super.catch(exception, host);
     }
 
@@ -32,15 +29,7 @@ export class AllExceptionsFilter extends BaseExceptionFilter {
         ? exception.getStatus()
         : HttpStatus.INTERNAL_SERVER_ERROR;
 
-    const errorResponse =
-      exception instanceof HttpException
-        ? exception.getResponse()
-        : 'Internal server error';
-
-    const message =
-      exception instanceof Error
-        ? exception.message
-        : JSON.stringify(exception);
+    const message = this.getMessage(exception);
     const stack = exception instanceof Error ? exception.stack : undefined;
 
     this.logger.error(
@@ -52,16 +41,26 @@ export class AllExceptionsFilter extends BaseExceptionFilter {
       response.status(status).json(exception.getResponse());
       return;
     }
-    const responseBody = {
-      status: status,
+
+    const cause = exception instanceof Error ? exception.cause : undefined;
+    const nestedCause = cause instanceof Error ? cause.cause : undefined;
+
+    response.status(status).json({
+      status,
       timestamp: new Date().toISOString(),
       path: request.url,
       success: false,
-      error: errorResponse,
-      cause: exception instanceof Error ? exception.cause : undefined,
+      error: 'Internal server error',
+      cause,
       message,
-      data: null
-    };
-    response.status(status).json(responseBody);
+      data: null,
+      details: nestedCause instanceof Error ? nestedCause.message : undefined,
+    });
+  }
+
+  private getMessage(exception: unknown): string {
+    return exception instanceof Error
+      ? exception.message
+      : JSON.stringify(exception);
   }
 }

@@ -95,6 +95,7 @@ export type ApiFailure = {
   statusCode?: number;
   message: string | string[];
   error?: string;
+  details?: string;
 };
 
 export type ApiResponse<T> = ApiSuccess<T> | ApiFailure;

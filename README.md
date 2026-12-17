@@ -433,7 +433,7 @@ When the API itself rejects the result (OpenAI returned nothing the API could pa
 }
 ```
 
-When something else fails, including a missing `OPENAI_MODEL_NAME` or an error from OpenAI, the body uses `status` and also includes `success`, `data`, `timestamp`, and `path`:
+When something else fails, including a missing `OPENAI_MODEL_NAME` or an error from OpenAI, the body uses `status` and also includes `success`, `data`, `timestamp`, and `path`. When a nested cause is present, `details` may also be included:
 
 ```json
 {
@@ -443,7 +443,8 @@ When something else fails, including a missing `OPENAI_MODEL_NAME` or an error f
   "success": false,
   "error": "Internal server error",
   "message": "The error text from OpenAI or from configuration.",
-  "data": null
+  "data": null,
+  "details": "Optional nested cause message when present"
 }
 ```
 

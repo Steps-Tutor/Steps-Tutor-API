@@ -97,6 +97,7 @@ class CowriteProblemResponse(TypedDict):
     message: NotRequired[str | list[str]]
     statusCode: NotRequired[int]
     error: NotRequired[str]
+    details: NotRequired[str]
 
 
 class PlanningTutorResponse(TypedDict):
@@ -106,6 +107,7 @@ class PlanningTutorResponse(TypedDict):
     message: NotRequired[str | list[str]]
     statusCode: NotRequired[int]
     error: NotRequired[str]
+    details: NotRequired[str]
 
 
 class EvaluateConversationResponse(TypedDict):
@@ -115,3 +117,4 @@ class EvaluateConversationResponse(TypedDict):
     message: NotRequired[str | list[str]]
     statusCode: NotRequired[int]
     error: NotRequired[str]
+    details: NotRequired[str]
